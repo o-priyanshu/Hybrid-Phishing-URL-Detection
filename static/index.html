@@ -1,0 +1,103 @@
+<!doctype html>
+<!--
+  static/index.html  --  the whole page structure (plain HTML, no templating).
+
+  HOW THE PAGE WORKS
+    1. Flask sends this file when you open http://127.0.0.1:5000/
+    2. It loads css/style.css (looks) and js/app.js (behaviour)
+    3. app.js sends the typed URL to POST /api/analyze and fills the empty
+       "result" section below with the answer.
+
+  The <section id="result"> stays hidden until a result exists.
+  Every id="..." below is used by app.js; if you rename one, rename it there too.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishGuard: check a link before you click</title>
+  <!-- Fonts: IBM Plex. If the font site is unreachable the CSS falls back to system fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <main class="page">
+
+    <header class="masthead">
+      <h1>PhishGuard</h1>
+      <p class="tagline">Paste a link. See what looks wrong with it, and why.</p>
+      <p class="engine" id="engine-status">Checking engine…</p>
+    </header>
+
+    <!-- INPUT -->
+    <form id="check-form" class="check" novalidate>
+      <label for="url-input" class="check-label">Link to check</label>
+      <div class="check-row">
+        <input id="url-input" name="url" type="text" inputmode="url"
+               autocomplete="off" spellcheck="false"
+               placeholder="https://example.com/login">
+        <button id="check-button" type="submit">Check link</button>
+      </div>
+      <p class="note">Only the text of the link is analysed. The page is never opened.</p>
+
+      <div class="examples" aria-label="Example links">
+        <span class="examples-title">Try one:</span>
+        <button type="button" class="example" data-url="https://www.wikipedia.org/wiki/Phishing">Ordinary site</button>
+        <button type="button" class="example" data-url="http://192.168.10.5/secure/login">Raw IP address</button>
+        <button type="button" class="example" data-url="http://paypal.account-verify.login-secure.example-support.top/update">Brand impersonation</button>
+      </div>
+    </form>
+
+    <!-- Error messages appear here (aria-live: screen readers announce them) -->
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <!-- RESULT (hidden until app.js has data) -->
+    <section id="result" class="result" aria-live="polite" hidden>
+
+      <div class="verdict" id="verdict-box">
+        <p class="verdict-word" id="verdict-word"></p>
+        <p class="verdict-score"><span id="score-number"></span><span class="verdict-of"> / 100 risk</span></p>
+      </div>
+
+      <!-- Risk meter. The two tick marks are the "suspicious" and "phishing" cut-offs -->
+      <div class="meter" id="meter" role="img" aria-label="Risk meter">
+        <div class="meter-fill" id="meter-fill"></div>
+        <div class="meter-tick" id="tick-suspicious"></div>
+        <div class="meter-tick" id="tick-phishing"></div>
+      </div>
+      <p class="breakdown" id="breakdown"></p>
+
+      <!-- URL anatomy: the link split into its parts -->
+      <div class="block">
+        <h2>How the link is built</h2>
+        <p class="anatomy" id="anatomy"></p>
+        <ul class="legend">
+          <li><span class="swatch seg-userinfo"></span>text before “@”</li>
+          <li><span class="swatch seg-sub"></span>subdomain</li>
+          <li><span class="swatch seg-domain"></span>real domain</li>
+          <li><span class="swatch seg-tld"></span>ending</li>
+          <li><span class="swatch seg-path"></span>path</li>
+        </ul>
+      </div>
+
+      <div class="columns">
+        <div class="block">
+          <h2>Warning signs found</h2>
+          <ul class="flags" id="flags"></ul>
+        </div>
+        <div class="block">
+          <h2>What the model weighed</h2>
+          <p class="hint" id="factors-hint"></p>
+          <ul class="factors" id="factors"></ul>
+        </div>
+      </div>
+
+      <p class="foot" id="foot"></p>
+    </section>
+
+  </main>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

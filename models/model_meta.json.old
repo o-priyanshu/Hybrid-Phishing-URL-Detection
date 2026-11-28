@@ -1,0 +1,59 @@
+{
+  "trained_at": "2026-11-19T16:53:20",
+  "data_mode": "domain_only",
+  "feature_names": [
+    "url_length",
+    "host_length",
+    "path_length",
+    "query_length",
+    "num_dots_host",
+    "num_subdomains",
+    "num_hyphens_host",
+    "num_digits_host",
+    "digit_ratio_url",
+    "has_ip_host",
+    "has_at_symbol",
+    "entropy_host",
+    "entropy_path",
+    "num_special_chars",
+    "path_depth",
+    "has_double_slash_path",
+    "nonstandard_port",
+    "is_shortener",
+    "suspicious_tld",
+    "has_punycode",
+    "brand_outside_domain",
+    "lure_word_count",
+    "longest_host_label"
+  ],
+  "feature_fingerprint": "da072ff7fad9c7d2",
+  "n_train": 9600,
+  "n_val": 3201,
+  "n_test": 3201,
+  "test_metrics": {
+    "accuracy": 0.7826,
+    "precision": 0.8278,
+    "recall": 0.7061,
+    "f1": 0.7621,
+    "roc_auc": 0.8496,
+    "fpr": 0.143
+  },
+  "latency_ms": {
+    "mean_ms": 77.62,
+    "p95_ms": 103.51
+  },
+  "best_hybrid_settings": {
+    "f1": 0.6809353943717796,
+    "w": 0.6,
+    "floor": 0.0,
+    "thr": 0.475,
+    "sus": 0.285
+  },
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0",
+    "shap": "0.53.0"
+  }
+}

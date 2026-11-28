@@ -1,0 +1,37 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Testing cache
+.pytest_cache/
+.coverage
+
+# IDE files
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+engine.zip
+
+# Raw datasets
+data/
+datasets/
+*.csv
+*.parquet

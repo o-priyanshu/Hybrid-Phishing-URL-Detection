@@ -1,0 +1,178 @@
+/*
+  static/css/style.css  --  all the looks. No logic lives here.
+
+  HOW TO READ THIS FILE
+    1. :root  = the colour/size "tokens". Change a token, the whole page updates.
+    2. Sections follow the order of the page: header, form, result, details.
+    3. Class names match the class="..." attributes in index.html and the
+       classes that app.js adds while drawing results.
+
+  Verdict colours are applied by app.js adding ONE class to #verdict-box
+  (verdict-safe / verdict-suspicious / verdict-phishing); the CSS below turns
+  that class into the colour of the word and the meter.
+*/
+
+/* ---------- 1. TOKENS ---------- */
+:root {
+  --bg: #eef1f4;          /* page background: cool light grey */
+  --panel: #ffffff;       /* cards / input */
+  --ink: #14202b;         /* main text */
+  --ink-soft: #52606d;    /* secondary text */
+  --line: #cfd6dd;        /* borders */
+  --accent: #2b5c8a;      /* buttons, focus ring */
+  --safe: #1f7a5a;
+  --warn: #a8650a;
+  --danger: #b42318;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* ---------- 2. BASE ---------- */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--font-sans);
+}
+.page { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1 { margin: 0; font-size: 1.9rem; font-weight: 600; letter-spacing: -0.01em; }
+h2 { margin: 0 0 0.6rem; font-size: 1rem; font-weight: 600; }
+p  { margin: 0; }
+[hidden] { display: none !important; }   /* make the HTML "hidden" attribute always win */
+
+/* Visible keyboard focus everywhere */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- 3. HEADER ---------- */
+.masthead { margin-bottom: 1.75rem; }
+.tagline { margin-top: 0.35rem; color: var(--ink-soft); }
+.engine  { margin-top: 0.6rem; font-size: 0.85rem; color: var(--ink-soft); }
+.engine.is-ok::before, .engine.is-limited::before {
+  content: ""; display: inline-block; width: 0.55rem; height: 0.55rem;
+  border-radius: 50%; margin-right: 0.45rem; vertical-align: baseline;
+}
+.engine.is-ok::before      { background: var(--safe); }
+.engine.is-limited::before { background: var(--warn); }
+
+/* ---------- 4. FORM ---------- */
+.check-label { display: block; margin-bottom: 0.4rem; font-weight: 500; }
+.check-row   { display: flex; gap: 0.6rem; }
+#url-input {
+  flex: 1; min-width: 0;
+  padding: 0.8rem 0.9rem;
+  font: 400 1rem var(--font-mono);
+  color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px;
+}
+#check-button {
+  padding: 0.8rem 1.3rem;
+  font: 500 1rem var(--font-sans);
+  color: #fff; background: var(--accent);
+  border: 0; border-radius: 6px; cursor: pointer;
+}
+#check-button:hover    { background: #234b72; }
+#check-button:disabled { opacity: 0.6; cursor: progress; }
+.note { margin-top: 0.5rem; font-size: 0.85rem; color: var(--ink-soft); }
+
+.examples { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1rem; }
+.examples-title { font-size: 0.9rem; color: var(--ink-soft); }
+.example {
+  padding: 0.35rem 0.75rem;
+  font: 400 0.9rem var(--font-sans); color: var(--ink);
+  background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
+}
+.example:hover { border-color: var(--accent); }
+
+.error {
+  margin-top: 1rem; padding: 0.7rem 0.9rem;
+  color: var(--danger); background: #fdecea;
+  border-left: 4px solid var(--danger); border-radius: 4px;
+}
+
+/* ---------- 5. RESULT: verdict + meter ---------- */
+.result { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+
+.verdict { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.verdict-word  { font-size: 2rem; font-weight: 600; letter-spacing: -0.01em; }
+.verdict-score { font: 500 1.4rem var(--font-mono); }
+.verdict-of    { font-size: 0.9rem; color: var(--ink-soft); font-family: var(--font-sans); }
+
+/* verdict colour = the single class app.js puts on #verdict-box */
+.verdict-safe       .verdict-word { color: var(--safe); }
+.verdict-suspicious .verdict-word { color: var(--warn); }
+.verdict-phishing   .verdict-word { color: var(--danger); }
+
+.meter {
+  position: relative; height: 0.75rem; margin-top: 0.9rem;
+  background: #dfe5ea; border-radius: 999px; overflow: visible;
+}
+.meter-fill {
+  height: 100%; width: 0; border-radius: 999px;
+  background: var(--ink-soft);
+  transition: width 0.45s ease;       /* answers the user's click: shows what changed */
+}
+.verdict-safe       + .meter .meter-fill { background: var(--safe); }
+.verdict-suspicious + .meter .meter-fill { background: var(--warn); }
+.verdict-phishing   + .meter .meter-fill { background: var(--danger); }
+.meter-tick {
+  position: absolute; top: -0.3rem; bottom: -0.3rem; width: 2px;
+  background: var(--ink);             /* left: set by app.js from the server's thresholds */
+}
+.breakdown { margin-top: 0.7rem; font-size: 0.9rem; color: var(--ink-soft); }
+
+/* ---------- 6. RESULT: detail blocks ---------- */
+.block { margin-top: 1.8rem; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+
+/* URL anatomy: the link, coloured by role */
+.anatomy {
+  padding: 0.9rem 1rem;
+  font: 400 1rem/1.7 var(--font-mono);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  overflow-wrap: anywhere;            /* very long URLs wrap instead of overflowing */
+}
+.anatomy span, .swatch { border-bottom: 3px solid transparent; }
+.seg-userinfo { border-bottom-color: var(--danger) !important; color: var(--danger); }
+.seg-sub      { border-bottom-color: var(--warn)   !important; }
+.seg-domain   { border-bottom-color: var(--ink)    !important; font-weight: 500; }
+.seg-tld      { border-bottom-color: var(--accent) !important; }
+.seg-path     { border-bottom-color: var(--line)   !important; color: var(--ink-soft); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0.6rem 0 0; padding: 0; list-style: none; font-size: 0.85rem; color: var(--ink-soft); }
+.swatch { display: inline-block; width: 1.1rem; height: 0.7rem; margin-right: 0.35rem; vertical-align: middle; }
+
+/* Rule flags */
+.flags, .factors { margin: 0; padding: 0; list-style: none; }
+.flag { padding: 0.6rem 0 0.6rem 0.8rem; border-left: 4px solid var(--line); margin-bottom: 0.5rem; }
+.flag-high   { border-left-color: var(--danger); }
+.flag-medium { border-left-color: var(--warn); }
+.flag-low    { border-left-color: var(--ink-soft); }
+.flag-level  { display: block; font-size: 0.85rem; font-weight: 600; }
+.flag-high   .flag-level { color: var(--danger); }
+.flag-medium .flag-level { color: var(--warn); }
+.flag-low    .flag-level { color: var(--ink-soft); }
+.flag-message { display: block; }
+.empty { color: var(--ink-soft); }
+
+/* Model factors: bars growing left (legit) or right (phishing) from a centre line */
+.hint { margin-bottom: 0.7rem; font-size: 0.85rem; color: var(--ink-soft); }
+.factor { margin-bottom: 0.7rem; }
+.factor-label { display: block; font-size: 0.9rem; }
+.factor-track { position: relative; height: 0.7rem; margin-top: 0.25rem; background: #e6ebef; border-radius: 3px; }
+.factor-track::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--ink-soft); }
+.factor-bar { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.factor-bar.toward-phishing   { left: 50%;  background: var(--danger); }
+.factor-bar.toward-legitimate { right: 50%; background: var(--safe); }
+
+.foot { margin-top: 1.8rem; font-size: 0.85rem; color: var(--ink-soft); }
+
+/* ---------- 7. SMALL SCREENS + MOTION PREFERENCES ---------- */
+@media (max-width: 40rem) {
+  .check-row { flex-direction: column; }
+  .columns   { grid-template-columns: 1fr; }
+  .verdict-word { font-size: 1.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meter-fill { transition: none; }
+}

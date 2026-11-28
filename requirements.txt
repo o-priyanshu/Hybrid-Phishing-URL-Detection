@@ -1,0 +1,13 @@
+# Install with:  pip install -r requirements.txt   (inside your venv)
+# Needs Python 3.10 or newer (engine/urlparse_utils.py uses the `int | None` syntax).
+#
+# IMPORTANT: scikit-learn, numpy, joblib and shap must match the versions in
+# your Colab training notebook, or loading model.pkl can fail or misbehave.
+# The versions below are the ones recorded in your previous model_meta.json.
+# After you RETRAIN, open the new models/model_meta.json ("versions" section)
+# and update these lines if Colab installed different versions.
+flask>=3.0
+scikit-learn==1.9.1
+numpy==2.5.4
+joblib==1.6.0
+shap==0.53.0
