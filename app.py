@@ -49,7 +49,8 @@ def create_app(model=None, use_saved_model=True, meta=None):
     app.register_blueprint(predict_bp)          # attach the routes
     return app
 
+# Create the Flask application instance for Vercel
+app = create_app()
 
 if __name__ == "__main__":
-    # Only runs with `python app.py`, not when imported by tests.
-    create_app().run(debug=config.DEBUG)
+    app.run(debug=config.DEBUG)
